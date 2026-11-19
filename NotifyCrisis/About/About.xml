@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <packageId>phildeluca.notifycrisis</packageId>
+  <name>Ketjak's Notify Crisis</name>
+  <author>Ketjak</author>
+  <supportedVersions>
+    <li>1.5</li>
+  </supportedVersions>
+  <description>Alerts that stay up for as long as a crisis lasts, in the same right-side list as vanilla's "Medical emergency".
+
+Raid: any active hostile threat on a map where you have a home or a colonist.
+Hostile animals: any animal that is hostile to you, including a tame animal in a revenge or manhunter state.
+Prisoners rebelling: a prisoner or slave who is hostile (prison break, berserk, rebellion).
+Manhunters: animals in a manhunter state.
+Stationary vehicle: a Vehicle Framework vehicle, vehicle caravan or aircraft with someone aboard (pilot, passenger or cargo) that has been stationary for 5 real minutes. The timer is saved with the game and does not run while the game is paused.
+
+Click an entry to jump to it. Each alert can be switched off and set to red (Critical) or yellow (High) in the mod options. Vehicle Framework is optional.</description>
+  <!-- No Harmony, no modDependency: nc-architecture.md section 6. Vehicle
+       Framework is reached by reflection at runtime only. -->
+</ModMetaData>
