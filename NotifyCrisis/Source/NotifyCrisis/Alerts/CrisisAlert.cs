@@ -36,6 +36,7 @@ namespace NotifyCrisis.Alerts
         private float lastChangeLog;
         private bool wasUp;
         private int lastMessageFrame = -1;
+        private int clickIndex = -1;
 
         protected readonly CrisisKind Kind;
         protected readonly int Slot;
@@ -138,16 +139,28 @@ namespace NotifyCrisis.Alerts
             lastMessageFrame = Time.frameCount;
         }
 
+        // Own cycle instead of vanilla's: steps through THIS event's valid
+        // targets only (the list Refresh built from this slot's CrisisEvent),
+        // left click forward, right click back, and logs which one it went to.
         protected override void OnClick()
         {
-            int count = 0;
+            bool right = Event.current != null && Event.current.button == 1;
+            var valid = new List<GlobalTargetInfo>();
             for (int i = 0; i < targets.Count; i++)
             {
-                if (targets[i].IsValid) count++;
+                if (targets[i].IsValid) valid.Add(targets[i]);
             }
-            CrisisLog.Event("ALERT " + Tag + " clicked (" + (Event.current != null && Event.current.button == 1 ? "right" : "left")
-                + " button): " + count + " valid culprits, jump cycles to the next one.");
-            base.OnClick();
+            if (valid.Count == 0)
+            {
+                CrisisLog.Event("ALERT " + Tag + " clicked (" + (right ? "right" : "left") + " button): no valid culprits, nothing to jump to.");
+                return;
+            }
+            clickIndex += right ? -1 : 1;
+            int at = GenMath.PositiveMod(clickIndex, valid.Count);
+            GlobalTargetInfo go = valid[at];
+            CameraJumper.TryJumpAndSelect(go);
+            CrisisLog.Event("ALERT " + Tag + " clicked (" + (right ? "right" : "left") + " button): jumped to " + (at + 1) + " of "
+                + valid.Count + " culprits: " + Describe(go) + ".");
         }
 
         private void Refresh(float now)
