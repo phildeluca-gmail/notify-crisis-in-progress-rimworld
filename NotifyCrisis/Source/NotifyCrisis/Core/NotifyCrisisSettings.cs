@@ -9,8 +9,8 @@ namespace NotifyCrisis.Core
     public class NotifyCrisisSettings : ModSettings
     {
         public bool verboseLogging = true;
-        public bool[] enabled = { true, true, true, true, true, true };
-        public bool[] critical = { true, true, true, true, true, true };
+        public bool[] enabled = { true, true, true, true, true };
+        public bool[] critical = { true, true, true, true, true };
 
         public override void ExposeData()
         {

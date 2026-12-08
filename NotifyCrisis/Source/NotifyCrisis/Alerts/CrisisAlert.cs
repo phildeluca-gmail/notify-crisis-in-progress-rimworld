@@ -134,7 +134,7 @@ namespace NotifyCrisis.Alerts
             base.AlertActiveUpdate();
             if (popup)
             {
-                CrisisLog.Event("ALERT " + Tag + " popup shown: Critical alert, " + targets.Count + " culprits.");
+                CrisisLog.FileEvent("ALERT " + Tag + " popup shown: Critical alert, " + targets.Count + " culprits.");
             }
             lastMessageFrame = Time.frameCount;
         }
@@ -152,14 +152,14 @@ namespace NotifyCrisis.Alerts
             }
             if (valid.Count == 0)
             {
-                CrisisLog.Event("ALERT " + Tag + " clicked (" + (right ? "right" : "left") + " button): no valid culprits, nothing to jump to.");
+                CrisisLog.FileEvent("ALERT " + Tag + " clicked (" + (right ? "right" : "left") + " button): no valid culprits, nothing to jump to.");
                 return;
             }
             clickIndex += right ? -1 : 1;
             int at = GenMath.PositiveMod(clickIndex, valid.Count);
             GlobalTargetInfo go = valid[at];
             CameraJumper.TryJumpAndSelect(go);
-            CrisisLog.Event("ALERT " + Tag + " clicked (" + (right ? "right" : "left") + " button): jumped to " + (at + 1) + " of "
+            CrisisLog.FileEvent("ALERT " + Tag + " clicked (" + (right ? "right" : "left") + " button): jumped to " + (at + 1) + " of "
                 + valid.Count + " culprits: " + Describe(go) + ".");
         }
 
@@ -206,7 +206,7 @@ namespace NotifyCrisis.Alerts
                 startedAt = now;
                 lastChangeLog = now;
                 loggedKeys = new HashSet<string>(keys);
-                CrisisLog.Event("ALERT " + Tag + " started: " + targets.Count + " culprits - " + Summary() + ". " + Labels(targets));
+                CrisisLog.FileEvent("ALERT " + Tag + " started: " + targets.Count + " culprits - " + Summary() + ". " + Labels(targets));
             }
             else if (!up && wasUp)
             {
@@ -217,7 +217,7 @@ namespace NotifyCrisis.Alerts
                 int added = 0, removed = 0;
                 foreach (string k in keys) if (!loggedKeys.Contains(k)) added++;
                 foreach (string k in loggedKeys) if (!keys.Contains(k)) removed++;
-                CrisisLog.Detail("ALERT " + Tag + " changed: " + targets.Count + " culprits now (+" + added + " -" + removed + ").");
+                CrisisLog.FileDetail("ALERT " + Tag + " changed: " + targets.Count + " culprits now (+" + added + " -" + removed + ").");
                 loggedKeys = new HashSet<string>(keys);
                 lastChangeLog = now;
             }
@@ -234,7 +234,7 @@ namespace NotifyCrisis.Alerts
         private void EndEvent(float now, bool enabled)
         {
             string reason = !enabled ? "alert switched off in settings" : (SpecificEndReason() ?? GenericEndReason());
-            CrisisLog.Event("ALERT " + Tag + " ended after " + Mathf.RoundToInt(now - startedAt) + " s (" + reason + ").");
+            CrisisLog.FileEvent("ALERT " + Tag + " ended after " + Mathf.RoundToInt(now - startedAt) + " s (" + reason + ").");
             loggedKeys.Clear();
         }
 

@@ -70,12 +70,6 @@ namespace NotifyCrisis.Core
             }
         }
 
-        private static bool IsManhunterState(MentalStateDef def)
-        {
-            return def != null && (def == MentalStateDefOf.Manhunter || def == MentalStateDefOf.ManhunterPermanent
-                || def == MentalStateDefOf.ManhunterBloodRain);
-        }
-
         // Insects of an infestation: Insect faction, or insectoid flesh as a backup.
         private static bool IsInsect(Pawn p)
         {
@@ -147,10 +141,7 @@ namespace NotifyCrisis.Core
                     else if (p.RaceProps.Animal)
                     {
                         AddThing(CrisisKind.Animals, map, p);
-                        if (IsManhunterState(p.MentalStateDef))
-                        {
-                            AddThing(CrisisKind.Manhunter, map, p);
-                        }
+                        // Manhunters are hostile animals too: one alert only (user, 2026-12-07).
                     }
                     else
                     {

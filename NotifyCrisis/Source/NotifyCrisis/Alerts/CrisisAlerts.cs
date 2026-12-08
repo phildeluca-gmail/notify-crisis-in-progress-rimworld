@@ -2,7 +2,7 @@ using NotifyCrisis.Core;
 
 namespace NotifyCrisis.Alerts
 {
-    // The leaf alerts: six slots for each of the six kinds. Vanilla's
+    // The leaf alerts: six slots for each of the five kinds. Vanilla's
     // AlertsReadout instantiates every leaf subclass of Alert with a public
     // parameterless constructor, one instance each, so a fixed pool of slot
     // classes is how one kind can show one entry per event
@@ -31,12 +31,6 @@ namespace NotifyCrisis.Alerts
     public class Alert_CrisisPrisoners5 : CrisisAlert { public Alert_CrisisPrisoners5() : base(CrisisKind.Prisoners, 4) { } }
     public class Alert_CrisisPrisoners6 : CrisisAlert { public Alert_CrisisPrisoners6() : base(CrisisKind.Prisoners, 5) { } }
 
-    public class Alert_CrisisManhunter1 : CrisisAlert { public Alert_CrisisManhunter1() : base(CrisisKind.Manhunter, 0) { } }
-    public class Alert_CrisisManhunter2 : CrisisAlert { public Alert_CrisisManhunter2() : base(CrisisKind.Manhunter, 1) { } }
-    public class Alert_CrisisManhunter3 : CrisisAlert { public Alert_CrisisManhunter3() : base(CrisisKind.Manhunter, 2) { } }
-    public class Alert_CrisisManhunter4 : CrisisAlert { public Alert_CrisisManhunter4() : base(CrisisKind.Manhunter, 3) { } }
-    public class Alert_CrisisManhunter5 : CrisisAlert { public Alert_CrisisManhunter5() : base(CrisisKind.Manhunter, 4) { } }
-    public class Alert_CrisisManhunter6 : CrisisAlert { public Alert_CrisisManhunter6() : base(CrisisKind.Manhunter, 5) { } }
 
     public class Alert_CrisisVehicle1 : CrisisAlert { public Alert_CrisisVehicle1() : base(CrisisKind.Vehicle, 0) { } }
     public class Alert_CrisisVehicle2 : CrisisAlert { public Alert_CrisisVehicle2() : base(CrisisKind.Vehicle, 1) { } }
